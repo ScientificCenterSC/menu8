@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نكهة الشرق | Flavor of the East - الرئيسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d9532f;
+      --primary-dark: #b83e1d;
+      --secondary: #f59e0b;
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --bg-surface: #262626;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #333333;
+      --success: #10b981;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(217, 83, 47, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(217, 83, 47, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 18px;
+      font-size: 0.85rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 83, 47, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lang-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cart-badge-link {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: var(--transition);
+    }
+
+    .cart-badge-link:hover {
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      inset-inline-end: -5px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      background: linear-gradient(to left, rgba(18, 18, 18, 0.94) 35%, rgba(18, 18, 18, 0.65) 100%),
+                  url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 60px 0;
+    }
+
+    body[dir="ltr"] .hero {
+      background: linear-gradient(to right, rgba(18, 18, 18, 0.94) 35%, rgba(18, 18, 18, 0.65) 100%),
+                  url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(217, 83, 47, 0.18);
+      color: var(--secondary);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Section General */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    .section-subtitle {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* About Us */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .about-images img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .about-images img:first-child {
+      grid-column: span 2;
+      height: 260px;
+    }
+
+    .about-images img:hover {
+      transform: scale(1.02);
+    }
+
+    .about-text h3 {
+      font-size: 1.9rem;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 18px 14px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .feature-box strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .feature-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Featured Dishes */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dish-card:hover .dish-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .dish-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .dish-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-current {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .price-old {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* Special Offers */
+    .offers-section {
+      background: #171717;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .offer-card {
+      background: linear-gradient(145deg, #222222, #1a1a1a);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .offer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .offer-top {
+      position: relative;
+      height: 200px;
+    }
+
+    .offer-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
+      background: var(--secondary);
+      color: #121212;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    .offer-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .offer-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .offer-content p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d0d0d;
+      border-top: 1px solid var(--border-color);
+      padding: 65px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr 1fr;
+      gap: 40px;
+      margin-bottom: 45px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .footer-col p,
+    .footer-col li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      inset-inline-end: 25px;
+      background: var(--success);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        inset-inline-start: 0;
+        width: 100%;
+        background: #181818;
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .desktop-order-btn {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <span data-i18n="brandName">نكهة الشرق</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="menu.html" data-i18n="navMenu">المنيو</a></li>
+          <li><a href="contact.html" data-i18n="navContact">تواصل والطلب</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" aria-label="Switch Language">EN</button>
+        <a href="contact.html" class="cart-badge-link" title="السلة">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="menu.html" class="btn btn-primary btn-sm desktop-order-btn" data-i18n="orderNow">اطلب الآن</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tag" data-i18n="heroTag">✨ طعم أصيل يحضر يومياً بشغف</span>
+        <h1>
+          <span data-i18n="heroTitle1">تجربة طعام استثنائية في</span>
+          <span data-i18n="brandName">نكهة الشرق</span>
+        </h1>
+        <p data-i18n="heroDesc">
+          نقدم لك أشهى الأطباق الشرقية والغربية المحضّرة من أجود المكونات الطازجة على يد أمهر الطهاة، مع خدمة توصيل سريعة تحافظ على سخونة وجودة كل وجبة.
+        </p>
+        <div class="hero-buttons">
+          <a href="menu.html" class="btn btn-primary" data-i18n="viewMenu">تصفح المنيو</a>
+          <a href="contact.html" class="btn btn-outline" data-i18n="orderNow">اطلب الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="أجواء المطعم">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80" alt="صالة الطعام">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80" alt="فريق الطهاة">
+        </div>
+
+        <div class="about-text">
+          <span class="section-subtitle" data-i18n="aboutSub">من نحن</span>
+          <h3 data-i18n="aboutTitle">قصتنا مع فنون الطهي والجودة منذ عام 2015</h3>
+          <p data-i18n="aboutP1">
+            بدأت رحلة مطعم "نكهة الشرق" من شغف حقيقي بتقديم أطباق تجمع بين أصالة التوابل الشرقية ولمسات المطبخ العالمي الحديث. نحرص في كل طبق على اختيار اللحوم الطازجة والخضروات العضوية يومياً.
+          </p>
+          <p data-i18n="aboutP2">
+            سواء كنت تبحث عن عشاء عائلي دافئ في صالتنا المجهزة بأرقى الأجواء أو وجبة سريعة تصلك أينما كنت، فريقنا جاهز دائماً ليمنحك تجربة لا تُنسى.
+          </p>
+
+          <div class="about-features">
+            <div class="feature-box">
+              <strong>+10</strong>
+              <span data-i18n="featYears">سنوات خبرة</span>
+            </div>
+            <div class="feature-box">
+              <strong>+50</strong>
+              <span data-i18n="featDishes">طبق مميز</span>
+            </div>
+            <div class="feature-box">
+              <strong>100%</strong>
+              <span data-i18n="featFresh">مكونات طازجة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Dishes -->
+  <section id="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="featuredSub">الأكثر طلباً</span>
+        <h2 data-i18n="featuredTitle">أشهر 6 وجبات لدينا</h2>
+        <p data-i18n="featuredDesc">تشكيلة مختارة من أكثر الأطباق التي يعشقها زوارنا، اطلبها الآن وأضفها مباشرة إلى سلتك.</p>
+      </div>
+
+      <div class="dishes-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="offersSub">خصومات حصرية</span>
+        <h2 data-i18n="offersTitle">عروض اليوم الخاصة</h2>
+        <p data-i18n="offersDesc">استمتع بوجباتك المفضلة بأسعار مخفضة لفترة محدودة.</p>
+      </div>
+
+      <div class="offers-grid" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: 14px;">
+            <div class="logo-icon">🔥</div>
+            <span data-i18n="brandName">نكهة الشرق</span>
+          </a>
+          <p data-i18n="footerDesc">وجهتك الأولى للمشويات، البيتزا، البرجر، والأطباق الشرقية الأصيلة بأعلى معايير الجودة والنظافة.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="TikTok">TT</a>
+            <a href="#" aria-label="WhatsApp">WA</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="quickLinks">روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="menu.html" data-i18n="navMenu">المنيو الكامل</a></li>
+            <li><a href="contact.html" data-i18n="navContact">إتمام الطلب والتواصل</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="contactUs">بيانات التواصل</h4>
+          <ul>
+            <li data-i18n="footerAddress">📍 شارع التحرير الرئيسي، وسط البلد، القاهرة</li>
+            <li>📞 +20 100 555 8899</li>
+            <li data-i18n="footerHours">🕒 يومياً من 12:00 ظهراً حتى 2:00 صباحاً</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="orderDirect">اطلب وجبتك</h4>
+          <p data-i18n="orderDirectDesc">تصفح جميع الأقسام واختر وجبتك المفضلة الآن.</p>
+          <a href="menu.html" class="btn btn-primary btn-sm" style="margin-top: 8px;" data-i18n="viewMenu">تصفح المنيو</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="copyright">© 2026 مطعم نكهة الشرق. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const translations = {
+      ar: {
+        brandName: "نكهة الشرق",
+        navHome: "الرئيسية",
+        navMenu: "المنيو",
+        navContact: "تواصل والطلب",
+        orderNow: "اطلب الآن",
+        viewMenu: "تصفح المنيو",
+        heroTag: "✨ طعم أصيل يحضر يومياً بشغف",
+        heroTitle1: "تجربة طعام استثنائية في",
+        heroDesc: "نقدم لك أشهى الأطباق الشرقية والغربية المحضّرة من أجود المكونات الطازجة على يد أمهر الطهاة، مع خدمة توصيل سريعة تحافظ على سخونة وجودة كل وجبة.",
+        aboutSub: "من نحن",
+        aboutTitle: "قصتنا مع فنون الطهي والجودة منذ عام 2015",
+        aboutP1: "بدأت رحلة مطعم \"نكهة الشرق\" من شغف حقيقي بتقديم أطباق تجمع بين أصالة التوابل الشرقية ولمسات المطبخ العالمي الحديث. نحرص في كل طبق على اختيار اللحوم الطازجة والخضروات العضوية يومياً.",
+        aboutP2: "سواء كنت تبحث عن عشاء عائلي دافئ في صالتنا المجهزة بأرقى الأجواء أو وجبة سريعة تصلك أينما كنت، فريقنا جاهز دائماً ليمنحك تجربة لا تُنسى.",
+        featYears: "سنوات خبرة",
+        featDishes: "طبق مميز",
+        featFresh: "مكونات طازجة",
+        featuredSub: "الأكثر طلباً",
+        featuredTitle: "أشهر 6 وجبات لدينا",
+        featuredDesc: "تشكيلة مختارة من أكثر الأطباق التي يعشقها زوارنا، اطلبها الآن وأضفها مباشرة إلى سلتك.",
+        offersSub: "خصومات حصرية",
+        offersTitle: "عروض اليوم الخاصة",
+        offersDesc: "استمتع بوجباتك المفضلة بأسعار مخفضة لفترة محدودة.",
+        addToCart: "أضف للسلة",
+        currency: "ج.م",
+        bestseller: "الأكثر مبيعاً",
+        save: "وفر",
+        addedToast: "تمت إضافة الوجبة إلى السلة بنجاح!",
+        footerDesc: "وجهتك الأولى للمشويات، البيتزا، البرجر، والأطباق الشرقية الأصيلة بأعلى معايير الجودة والنظافة.",
+        quickLinks: "روابط سريعة",
+        contactUs: "بيانات التواصل",
+        footerAddress: "📍 شارع التحرير الرئيسي، وسط البلد، القاهرة",
+        footerHours: "🕒 يومياً من 12:00 ظهراً حتى 2:00 صباحاً",
+        orderDirect: "اطلب وجبتك",
+        orderDirectDesc: "تصفح جميع الأقسام واختر وجبتك المفضلة الآن.",
+        copyright: "© 2026 مطعم نكهة الشرق. جميع الحقوق محفوظة."
+      },
+      en: {
+        brandName: "Flavor of the East",
+        navHome: "Home",
+        navMenu: "Menu",
+        navContact: "Contact & Order",
+        orderNow: "Order Now",
+        viewMenu: "View Menu",
+        heroTag: "✨ Authentic Taste Crafted Daily With Passion",
+        heroTitle1: "An Exceptional Dining Experience at",
+        heroDesc: "We serve the finest Oriental and Western dishes prepared from fresh ingredients by expert chefs, with fast delivery that preserves heat and flavor.",
+        aboutSub: "About Us",
+        aboutTitle: "Our Culinary Story & Quality Since 2015",
+        aboutP1: "Flavor of the East began with a genuine passion for combining authentic Oriental spices with modern culinary artistry. We carefully select fresh meats and organic produce every single day.",
+        aboutP2: "Whether you are looking for a warm family dinner in our cozy dining hall or a fast meal delivered to your doorstep, our team is always ready to serve you.",
+        featYears: "Years Experience",
+        featDishes: "Signature Dishes",
+        featFresh: "Fresh Ingredients",
+        featuredSub: "Customer Favorites",
+        featuredTitle: "Our Top 6 Featured Dishes",
+        featuredDesc: "A curated selection of our most loved dishes. Order now and add directly to your cart.",
+        offersSub: "Exclusive Deals",
+        offersTitle: "Today's Special Offers",
+        offersDesc: "Enjoy your favorite meals at discounted prices for a limited time.",
+        addToCart: "Add to Cart",
+        currency: "EGP",
+        bestseller: "Bestseller",
+        save: "Save",
+        addedToast: "Item added to cart successfully!",
+        footerDesc: "Your top destination for grills, pizza, burgers, and authentic Oriental dishes with the highest standards of quality.",
+        quickLinks: "Quick Links",
+        contactUs: "Contact Info",
+        footerAddress: "📍 Main Tahrir Street, Downtown, Cairo",
+        footerHours: "🕒 Daily from 12:00 PM to 2:00 AM",
+        orderDirect: "Order Your Meal",
+        orderDirectDesc: "Browse all categories and choose your favorite meal now.",
+        copyright: "© 2026 Flavor of the East Restaurant. All rights reserved."
+      }
+    };
+
+    const featuredDishes = [
+      {
+        id: 1,
+        nameAr: "ميكس جريل نكهة الشرق",
+        nameEn: "Flavor Mixed Grill Platter",
+        descAr: "تشكيلة فاخرة من الكباب، الكفتة المشوية على الفحم، والشيش طاووق مع أرز بسمتي وسلطة طحينة.",
+        descEn: "A royal platter of charcoal-grilled kebab, kofta, and shish tawook served with basmati rice and tahini.",
+        price: 260,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        nameAr: "دبل سماش بيف برجر",
+        nameEn: "Double Smash Beef Burger",
+        descAr: "شريحتان من اللحم البقري الصافي مع جبن الشيدر الذائب، صوص مدخن، وبصل مكرمل في خبز البريوش.",
+        descEn: "Two pure beef patties with melted cheddar cheese, smoky sauce, and caramelized onions in brioche bun.",
+        price: 175,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        nameAr: "بيتزا سوبريم إيطالي",
+        nameEn: "Italian Supreme Pizza",
+        descAr: "عجينة إيطالية هشة مع صلصة الطماطم الطازجة، موزاريلا، بيبروني، زيتون أسود، وفلفل ألوان.",
+        descEn: "Crispy Italian dough topped with fresh tomato sauce, mozzarella, pepperoni, black olives, and bell peppers.",
+        price: 190,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        nameAr: "طاجن موزة ضاني بالفرن",
+        nameEn: "Slow-Roasted Lamb Shank",
+        descAr: "موزة ضاني مطهوة ببطء مع الخضروات والتوابل الشرقية تقدم مع أرز بالمكسرات.",
+        descEn: "Tender slow-cooked lamb shank with roasted vegetables and Oriental spices, served with nut rice.",
+        price: 310,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        nameAr: "ساندوتش كرانشي تشيكن رول",
+        nameEn: "Crunchy Chicken Wrap",
+        descAr: "صدور دجاج مقرمشة مع صوص الرانش، خس طازج، وجبن موزاريلا ملفوفة في خبز التورتيلا المحمص.",
+        descEn: "Crispy chicken strips with ranch dressing, fresh lettuce, and mozzarella wrapped in toasted tortilla.",
+        price: 120,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        nameAr: "مولتن شوكلت كيك",
+        nameEn: "Molten Chocolate Lava Cake",
+        descAr: "كيك الشوكولاتة البلجيكية الدافئة بقلب سائل غني يقدم مع بولة آيس كريم فانيليا.",
+        descEn: "Warm Belgian chocolate cake with a rich gooey center served alongside a scoop of vanilla ice cream.",
+        price: 95,
+        discountPrice: null,
+        image: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const specialOffers = [
+      {
+        id: 101,
+        nameAr: "بوكس العائلة المشكل (4 أفراد)",
+        nameEn: "Family Feast Box (4 Persons)",
+        descAr: "كيلو مشويات مشكلة + 4 أرز بسمتي + 4 سلطات + لتر مشروب غازي بسعر خاص.",
+        descEn: "1kg mixed grills + 4 basmati rice + 4 salads + 1L soft drink at a special discounted price.",
+        price: 650,
+        discountPrice: 499,
+        discountPercent: "23%",
+        image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 102,
+        nameAr: "كومبو التوفير (2 بيتزا وسط)",
+        nameEn: "Twin Medium Pizza Combo",
+        descAr: "اختر أي نوعين من البيتزا الوسط مع بطاطس ودجز و2 مشروب غازي.",
+        descEn: "Choose any two medium pizzas served with seasoned potato wedges and 2 soft drinks.",
+        price: 340,
+        discountPrice: 255,
+        discountPercent: "25%",
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 103,
+        nameAr: "عرض الغداء السريع (برجر + فرايز)",
+        nameEn: "Express Lunch Burger Deal",
+        descAr: "ساندوتش بيف برجر كلاسيك + بطاطس مقرمشة + مشروب غازي مثلج.",
+        descEn: "Classic beef burger + crispy French fries + ice-cold soft drink.",
+        price: 185,
+        discountPrice: 139,
+        discountPercent: "25%",
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let currentLang = localStorage.getItem('restaurant_lang') || 'ar';
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('restaurant_cart')) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('restaurant_cart', JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function addToCart(item) {
+      const cart = getCart();
+      const finalPrice = item.discountPrice ? item.discountPrice : item.price;
+      const existingIndex = cart.findIndex(c => c.id === item.id);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].quantity += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          nameAr: item.nameAr,
+          nameEn: item.nameEn,
+          price: finalPrice,
+          image: item.image,
+          quantity: 1
+        });
+      }
+
+      saveCart(cart);
+      showToast(translations[currentLang].addedToast);
+    }
+
+    function renderDishes() {
+      const t = translations[currentLang];
+      const featuredGrid = document.getElementById('featuredGrid');
+      const offersGrid = document.getElementById('offersGrid');
+
+      featuredGrid.innerHTML = featuredDishes.map(dish => {
+        const name = currentLang === 'ar' ? dish.nameAr : dish.nameEn;
+        const desc = currentLang === 'ar' ? dish.descAr : dish.descEn;
+        return `
+          <div class="dish-card">
+            <div class="dish-img-wrap">
+              <span class="dish-badge">${t.bestseller}</span>
+              <img src="${dish.image}" alt="${name}" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <h3>${name}</h3>
+              <p>${desc}</p>
+              <div class="dish-footer">
+                <div class="price-box">
+                  <span class="price-current">${dish.price} ${t.currency}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(dish)})'>
+                  + ${t.addToCart}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      offersGrid.innerHTML = specialOffers.map(offer => {
+        const name = currentLang === 'ar' ? offer.nameAr : offer.nameEn;
+        const desc = currentLang === 'ar' ? offer.descAr : offer.descEn;
+        return `
+          <div class="offer-card">
+            <div class="offer-top">
+              <span class="discount-tag">${t.save} ${offer.discountPercent}</span>
+              <img src="${offer.image}" alt="${name}" loading="lazy">
+            </div>
+            <div class="offer-content">
+              <h3>${name}</h3>
+              <p>${desc}</p>
+              <div class="dish-footer">
+                <div class="price-box">
+                  <span class="price-current">${offer.discountPrice} ${t.currency}</span>
+                  <span class="price-old">${offer.price} ${t.currency}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(offer)})'>
+                  + ${t.addToCart}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      renderDishes();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('restaurant_lang', currentLang);
+      applyLanguage();
+    });
+
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Initialize
+    applyLanguage();
+    updateCartBadge();
+  </script>
+</body>
+</html>

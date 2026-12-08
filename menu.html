@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نكهة الشرق | Flavor of the East - المنيو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d9532f;
+      --primary-dark: #b83e1d;
+      --secondary: #f59e0b;
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --bg-surface: #262626;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #333333;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(217, 83, 47, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(217, 83, 47, 0.55);
+    }
+
+    .btn-primary:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.84rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(18, 18, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-btn {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cart-badge-link {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: var(--transition);
+    }
+
+    .cart-badge-link:hover {
+      border-color: var(--primary);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      inset-inline-end: -5px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.95)),
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 60px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Menu Controls */
+    .menu-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 22px;
+      margin: 35px 0 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input,
+    .price-filter select {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus,
+    .price-filter select:focus {
+      border-color: var(--primary);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cat-btn {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Menu + Cart Layout */
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 30px;
+      align-items: start;
+      margin-bottom: 80px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .product-card.unavailable {
+      opacity: 0.72;
+    }
+
+    .product-img {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.06);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .status-available {
+      background: var(--success);
+    }
+
+    .status-unavailable {
+      background: var(--danger);
+    }
+
+    .discount-pill {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      background: var(--secondary);
+      color: #121212;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .product-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+      gap: 8px;
+    }
+
+    .prices {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-now {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .price-was {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Shopping Cart Sidebar */
+    .cart-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 22px;
+      position: sticky;
+      top: 100px;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .cart-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .cart-items-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-info span {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .qty-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 4px;
+      transition: var(--transition);
+    }
+
+    .remove-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--text-muted);
+    }
+
+    .cart-summary {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .summary-total {
+      color: var(--secondary);
+      font-size: 1.3rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d0d0d;
+      border-top: 1px solid var(--border-color);
+      padding: 55px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 36px;
+      margin-bottom: 35px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      inset-inline-end: 25px;
+      background: var(--success);
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .menu-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        inset-inline-start: 0;
+        width: 100%;
+        background: #181818;
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .controls-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <span data-i18n="brandName">نكهة الشرق</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="menu.html" class="active" data-i18n="navMenu">المنيو</a></li>
+          <li><a href="contact.html" data-i18n="navContact">تواصل والطلب</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" aria-label="Switch Language">EN</button>
+        <a href="contact.html" class="cart-badge-link" title="السلة">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-i18n="menuTitle">قائمة الطعام الكاملة</h1>
+      <p data-i18n="menuSubtitle">اختر من بين 7 أقسام متنوعة من الأطباق الطازجة المحضرة يومياً وأضف ما تفضل إلى سلتك.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Search & Filters -->
+    <div class="menu-controls">
+      <div class="controls-top">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث عن وجبة أو مكون..." />
+        </div>
+        <div class="price-filter">
+          <select id="priceFilter">
+            <option value="all" data-i18n="priceAll">كل الأسعار</option>
+            <option value="under100" data-i18n="priceUnder100">أقل من 100 ج.م</option>
+            <option value="100to200" data-i18n="price100to200">من 100 إلى 200 ج.م</option>
+            <option value="above200" data-i18n="priceAbove200">أكثر من 200 ج.م</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+    </div>
+
+    <!-- Menu Grid + Cart -->
+    <div class="menu-layout">
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Shopping Cart -->
+      <aside class="cart-panel">
+        <div class="cart-header">
+          <h2>🛒 <span data-i18n="cartTitle">سلة المشتريات</span></h2>
+          <span id="cartItemCountLabel">0</span>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList"></div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span data-i18n="totalLabel">الإجمالي</span>
+            <span class="summary-total" id="cartTotal">0 ج.م</span>
+          </div>
+          <a href="contact.html" class="btn btn-primary checkout-btn" id="goToCheckoutBtn" data-i18n="proceedOrder">
+            إتمام الطلب
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: 12px;">
+            <div class="logo-icon">🔥</div>
+            <span data-i18n="brandName">نكهة الشرق</span>
+          </a>
+          <p data-i18n="footerDesc">أشهى المأكولات الشرقية والغربية بجودة عالية وتوصيل سريع.</p>
+          <div class="social-links">
+            <a href="#">FB</a>
+            <a href="#">IG</a>
+            <a href="#">TT</a>
+            <a href="#">WA</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="quickLinks">روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="menu.html" data-i18n="navMenu">المنيو</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تواصل والطلب</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="contactUs">تواصل معنا</h4>
+          <ul>
+            <li data-i18n="footerAddress">📍 شارع التحرير الرئيسي، وسط البلد، القاهرة</li>
+            <li>📞 +20 100 555 8899</li>
+            <li data-i18n="footerHours">🕒 يومياً من 12:00 ظهراً حتى 2:00 صباحاً</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="copyright">© 2026 مطعم نكهة الشرق. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const categories = [
+      { id: "All", ar: "الكل", en: "All" },
+      { id: "Main Dishes", ar: "الأطباق الرئيسية", en: "Main Dishes" },
+      { id: "Appetizers", ar: "المقبلات", en: "Appetizers" },
+      { id: "Sandwiches", ar: "الساندوتشات", en: "Sandwiches" },
+      { id: "Pizza", ar: "البيتزا", en: "Pizza" },
+      { id: "Burgers", ar: "البرجر", en: "Burgers" },
+      { id: "Drinks", ar: "المشروبات", en: "Drinks" },
+      { id: "Desserts", ar: "الحلويات", en: "Desserts" }
+    ];
+
+    const menuItems = [
+      // Main Dishes
+      {
+        id: 1,
+        category: "Main Dishes",
+        nameAr: "ميكس جريل نكهة الشرق",
+        nameEn: "Flavor Mixed Grill Platter",
+        descAr: "كباب، كفتة مشوية على الفحم، شيش طاووق، أرز بسمتي، وسلطة طحينة.",
+        descEn: "Charcoal kebab, kofta, shish tawook, basmati rice, and tahini salad.",
+        price: 260,
+        discountPrice: 225,
+        available: true,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        category: "Main Dishes",
+        nameAr: "طاجن موزة ضاني بالفرن",
+        nameEn: "Slow-Roasted Lamb Shank",
+        descAr: "موزة ضاني طرية مع خضروات مشوية وتوابل شرقية وأرز بالمكسرات.",
+        descEn: "Tender lamb shank with roasted vegetables, Oriental spices, and nut rice.",
+        price: 310,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        category: "Main Dishes",
+        nameAr: "دجاج مشوي بالليمون والأعشاب",
+        nameEn: "Lemon Herb Roasted Chicken",
+        descAr: "نصف دجاجة متبلة بالأعشاب الطازجة وعصير الليمون مع بطاطس سوتيه.",
+        descEn: "Half chicken marinated with fresh herbs and lemon juice with sauteed potatoes.",
+        price: 185,
+        discountPrice: null,
+        available: false,
+        image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Appetizers
+      {
+        id: 4,
+        category: "Appetizers",
+        nameAr: "بطاطس ودجز متبلة",
+        nameEn: "Seasoned Potato Wedges",
+        descAr: "شرائح بطاطس مقرمشة بتتبيلة البابريكا والأعشاب مع صوص الجبن.",
+        descEn: "Crispy potato wedges with paprika herb seasoning and cheese dip.",
+        price: 65,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        category: "Appetizers",
+        nameAr: "حمص بالطحينة وزيت الزيتون",
+        nameEn: "Hummus With Olive Oil",
+        descAr: "حمص كريمي مخدوم بالطحينة الفاخرة وزيت الزيتون البكر مع خبز ساخن.",
+        descEn: "Creamy hummus topped with premium tahini, extra virgin olive oil, and warm bread.",
+        price: 55,
+        discountPrice: 45,
+        available: true,
+        image: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        category: "Appetizers",
+        nameAr: "أصابع الموزاريلا المقرمشة",
+        nameEn: "Crispy Mozzarella Sticks",
+        descAr: "6 قطع جبن موزاريلا مقرمشة تقدم مع صوص المارينارا الحار.",
+        descEn: "6 crispy breaded mozzarella sticks served with zesty marinara sauce.",
+        price: 85,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1531749668029-2db88e4276c2?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Sandwiches
+      {
+        id: 7,
+        category: "Sandwiches",
+        nameAr: "ساندوتش كرانشي تشيكن رول",
+        nameEn: "Crunchy Chicken Wrap",
+        descAr: "قطع دجاج مقرمشة، صوص رانش، خس طازج، وجبن في خبز تورتيلا.",
+        descEn: "Crispy chicken strips, ranch sauce, fresh lettuce, and cheese in tortilla.",
+        price: 120,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        category: "Sandwiches",
+        nameAr: "ساندوتش ستيك لحم بالجبن",
+        nameEn: "Philly Beef Steak Sub",
+        descAr: "شرائح لحم ستيك مشوية مع فلفل ملون وبصل مكرمل وجبن شيدر ذائب.",
+        descEn: "Grilled beef steak slices with bell peppers, caramelized onion, and melted cheddar.",
+        price: 155,
+        discountPrice: 130,
+        available: true,
+        image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Pizza
+      {
+        id: 9,
+        category: "Pizza",
+        nameAr: "بيتزا سوبريم إيطالي",
+        nameEn: "Italian Supreme Pizza",
+        descAr: "عجينة إيطالية، صلصة طماطم، موزاريلا، بيبروني، زيتون، وفلفل.",
+        descEn: "Italian crust, tomato sauce, mozzarella, pepperoni, olives, and peppers.",
+        price: 190,
+        discountPrice: 160,
+        available: true,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 10,
+        category: "Pizza",
+        nameAr: "بيتزا مارجريتا كلاسيك",
+        nameEn: "Classic Margherita Pizza",
+        descAr: "جبن موزاريلا طازج، صوص طماطم إيطالي، وأوراق ريحان عطرة.",
+        descEn: "Fresh mozzarella cheese, Italian tomato sauce, and fragrant basil leaves.",
+        price: 145,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Burgers
+      {
+        id: 11,
+        category: "Burgers",
+        nameAr: "دبل سماش بيف برجر",
+        nameEn: "Double Smash Beef Burger",
+        descAr: "شريحتا لحم بقري، جبن شيدر، صوص مدخن، وبصل مكرمل في خبز بريوش.",
+        descEn: "Double beef patties, cheddar cheese, smoky sauce, and caramelized onion in brioche.",
+        price: 175,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 12,
+        category: "Burgers",
+        nameAr: "تشيكن زينجر سبايسي برجر",
+        nameEn: "Spicy Chicken Zinger Burger",
+        descAr: "صدر دجاج مقرمش حار مع كول سلو وصوص خاص في خبز بطاطس طري.",
+        descEn: "Spicy crispy chicken fillet with coleslaw and signature sauce in soft potato bun.",
+        price: 150,
+        discountPrice: 125,
+        available: true,
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Drinks
+      {
+        id: 13,
+        category: "Drinks",
+        nameAr: "موهيتو ليمون ونعناع طازج",
+        nameEn: "Fresh Mint Lime Mojito",
+        descAr: "مشروب منعش محضر من أوراق النعناع الطازجة والليمون والثلج المجروش.",
+        descEn: "Refreshing drink crafted with fresh mint leaves, lime, and crushed ice.",
+        price: 55,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 14,
+        category: "Drinks",
+        nameAr: "ميلك شيك شوكولاتة وفانيليا",
+        nameEn: "Chocolate Vanilla Milkshake",
+        descAr: "حليب مثلج مخفوق مع آيس كريم غني وصوص شوكولاتة بلجيكية.",
+        descEn: "Chilled milk blended with rich ice cream and Belgian chocolate drizzle.",
+        price: 75,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // Desserts
+      {
+        id: 15,
+        category: "Desserts",
+        nameAr: "مولتن شوكلت كيك",
+        nameEn: "Molten Chocolate Lava Cake",
+        descAr: "كيك شوكولاتة دافئ بقلب سائل يقدم مع آيس كريم فانيليا.",
+        descEn: "Warm chocolate cake with molten center served with vanilla ice cream.",
+        price: 95,
+        discountPrice: 80,
+        available: true,
+        image: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 16,
+        category: "Desserts",
+        nameAr: "تشيز كيك فراولة",
+        nameEn: "Strawberry Cheesecake",
+        descAr: "طبقة بسكويت مقرمشة مع كريمة الجبن الغنية وصوص الفراولة الطازج.",
+        descEn: "Crunchy biscuit base with rich cream cheese layer and fresh strawberry topping.",
+        price: 90,
+        discountPrice: null,
+        available: true,
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const translations = {
+      ar: {
+        brandName: "نكهة الشرق",
+        navHome: "الرئيسية",
+        navMenu: "المنيو",
+        navContact: "تواصل والطلب",
+        menuTitle: "قائمة الطعام الكاملة",
+        menuSubtitle: "اختر من بين 7 أقسام متنوعة من الأطباق الطازجة المحضرة يومياً وأضف ما تفضل إلى سلتك.",
+        searchPlaceholder: "ابحث عن وجبة أو مكون...",
+        priceAll: "كل الأسعار",
+        priceUnder100: "أقل من 100 ج.م",
+        price100to200: "من 100 إلى 200 ج.م",
+        priceAbove200: "أكثر من 200 ج.م",
+        available: "متوفر",
+        unavailable: "غير متوفر",
+        addToCart: "أضف للسلة",
+        currency: "ج.م",
+        cartTitle: "سلة المشتريات",
+        cartEmpty: "السلة فارغة حالياً. أضف بعض الأطباق الشهية!",
+        totalLabel: "الإجمالي",
+        proceedOrder: "إتمام الطلب",
+        noResults: "لا توجد وجبات مطابقة لبحثك أو الفلاتر المختارة.",
+        addedToast: "تمت إضافة المنتج إلى السلة!",
+        footerDesc: "أشهى المأكولات الشرقية والغربية بجودة عالية وتوصيل سريع.",
+        quickLinks: "روابط سريعة",
+        contactUs: "تواصل معنا",
+        footerAddress: "📍 شارع التحرير الرئيسي، وسط البلد، القاهرة",
+        footerHours: "🕒 يومياً من 12:00 ظهراً حتى 2:00 صباحاً",
+        copyright: "© 2026 مطعم نكهة الشرق. جميع الحقوق محفوظة."
+      },
+      en: {
+        brandName: "Flavor of the East",
+        navHome: "Home",
+        navMenu: "Menu",
+        navContact: "Contact & Order",
+        menuTitle: "Complete Restaurant Menu",
+        menuSubtitle: "Choose from 7 fresh categories prepared daily and add your favorites to the cart.",
+        searchPlaceholder: "Search for a dish or ingredient...",
+        priceAll: "All Prices",
+        priceUnder100: "Under 100 EGP",
+        price100to200: "100 to 200 EGP",
+        priceAbove200: "Above 200 EGP",
+        available: "Available",
+        unavailable: "Unavailable",
+        addToCart: "Add to Cart",
+        currency: "EGP",
+        cartTitle: "Shopping Cart",
+        cartEmpty: "Your cart is currently empty. Add delicious dishes!",
+        totalLabel: "Total",
+        proceedOrder: "Proceed to Order",
+        noResults: "No dishes match your search or selected filters.",
+        addedToast: "Item added to cart!",
+        footerDesc: "Delicious Oriental and Western dishes with high quality and fast delivery.",
+        quickLinks: "Quick Links",
+        contactUs: "Contact Us",
+        footerAddress: "📍 Main Tahrir Street, Downtown, Cairo",
+        footerHours: "🕒 Daily from 12:00 PM to 2:00 AM",
+        copyright: "© 2026 Flavor of the East Restaurant. All rights reserved."
+      }
+    };
+
+    let currentLang = localStorage.getItem('restaurant_lang') || 'ar';
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let priceRange = "all";
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('restaurant_cart')) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('restaurant_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function addToCart(itemId) {
+      const item = menuItems.find(p => p.id === itemId);
+      if (!item || !item.available) return;
+
+      const cart = getCart();
+      const effectivePrice = item.discountPrice !== null ? item.discountPrice : item.price;
+      const idx = cart.findIndex(c => c.id === item.id);
+
+      if (idx > -1) {
+        cart[idx].quantity += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          nameAr: item.nameAr,
+          nameEn: item.nameEn,
+          price: effectivePrice,
+          image: item.image,
+          quantity: 1
+        });
+      }
+
+      saveCart(cart);
+      showToast(translations[currentLang].addedToast);
+    }
+
+    function updateQuantity(itemId, delta) {
+      const cart = getCart();
+      const idx = cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart(cart);
+    }
+
+    function removeFromCart(itemId) {
+      const cart = getCart().filter(c => c.id !== itemId);
+      saveCart(cart);
+    }
+
+    function renderCart() {
+      const t = translations[currentLang];
+      const cart = getCart();
+      const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+      document.getElementById('cartCount').textContent = totalQty;
+      document.getElementById('cartItemCountLabel').textContent = `${totalQty}`;
+      document.getElementById('cartTotal').textContent = `${totalPrice} ${t.currency}`;
+
+      const listEl = document.getElementById('cartItemsList');
+      const checkoutBtn = document.getElementById('goToCheckoutBtn');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="cart-empty">${t.cartEmpty}</div>`;
+        checkoutBtn.style.opacity = "0.55";
+        checkoutBtn.style.pointerEvents = "none";
+        return;
+      }
+
+      checkoutBtn.style.opacity = "1";
+      checkoutBtn.style.pointerEvents = "auto";
+
+      listEl.innerHTML = cart.map(item => {
+        const name = currentLang === 'ar' ? item.nameAr : item.nameEn;
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${name}">
+            <div class="cart-item-info">
+              <h4>${name}</h4>
+              <span>${item.price * item.quantity} ${t.currency}</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+              <span class="qty-val">${item.quantity}</span>
+              <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remove">🗑</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategories() {
+      const tabsEl = document.getElementById('categoryTabs');
+      tabsEl.innerHTML = categories.map(cat => {
+        const label = currentLang === 'ar' ? cat.ar : cat.en;
+        const activeClass = selectedCategory === cat.id ? 'active' : '';
+        return `<button class="cat-btn ${activeClass}" onclick="selectCategory('${cat.id}')">${label}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function getCategoryLabel(catId) {
+      const found = categories.find(c => c.id === catId);
+      if (!found) return catId;
+      return currentLang === 'ar' ? found.ar : found.en;
+    }
+
+    function renderProducts() {
+      const t = translations[currentLang];
+      const grid = document.getElementById('productsGrid');
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
+        const name = (currentLang === 'ar' ? item.nameAr : item.nameEn).toLowerCase();
+        const desc = (currentLang === 'ar' ? item.descAr : item.descEn).toLowerCase();
+        const matchSearch = name.includes(searchQuery.toLowerCase()) || desc.includes(searchQuery.toLowerCase());
+
+        const effectivePrice = item.discountPrice !== null ? item.discountPrice : item.price;
+        let matchPrice = true;
+        if (priceRange === "under100") matchPrice = effectivePrice < 100;
+        else if (priceRange === "100to200") matchPrice = effectivePrice >= 100 && effectivePrice <= 200;
+        else if (priceRange === "above200") matchPrice = effectivePrice > 200;
+
+        return matchCat && matchSearch && matchPrice;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>${t.noResults}</h3></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const name = currentLang === 'ar' ? item.nameAr : item.nameEn;
+        const desc = currentLang === 'ar' ? item.descAr : item.descEn;
+        const hasDiscount = item.discountPrice !== null;
+        const discountPct = hasDiscount ? Math.round(((item.price - item.discountPrice) / item.price) * 100) : 0;
+
+        return `
+          <div class="product-card ${!item.available ? 'unavailable' : ''}">
+            <div class="product-img">
+              <span class="status-badge ${item.available ? 'status-available' : 'status-unavailable'}">
+                ${item.available ? t.available : t.unavailable}
+              </span>
+              ${hasDiscount ? `<span class="discount-pill">-${discountPct}%</span>` : ''}
+              <img src="${item.image}" alt="${name}" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-cat">${getCategoryLabel(item.category)}</span>
+              <h3>${name}</h3>
+              <p>${desc}</p>
+              <div class="product-bottom">
+                <div class="prices">
+                  <span class="price-now">${hasDiscount ? item.discountPrice : item.price} ${t.currency}</span>
+                  ${hasDiscount ? `<span class="price-was">${item.price} ${t.currency}</span>` : ''}
+                </div>
+                <button class="btn btn-primary btn-sm" ${!item.available ? 'disabled' : ''} onclick="addToCart(${item.id})">
+                  + ${t.addToCart}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyLanguage() {
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      renderCategories();
+      renderProducts();
+      renderCart();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('restaurant_lang', currentLang);
+      applyLanguage();
+    });
+
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('priceFilter').addEventListener('change', (e) => {
+      priceRange = e.target.value;
+      renderProducts();
+    });
+
+    // Init
+    applyLanguage();
+  </script>
+</body>
+</html>
